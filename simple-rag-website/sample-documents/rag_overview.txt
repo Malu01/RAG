@@ -1,0 +1,36 @@
+Retrieval Augmented Generation (RAG) Overview
+
+RAG is a technique that improves the answers of a language model by
+first retrieving relevant information from a knowledge base, and then
+giving that information to the model as context before it generates
+a response.
+
+Why RAG matters:
+A language model only knows what it saw during training. RAG lets an
+application answer questions about private documents, recent events,
+or specialized knowledge without retraining the model itself. This
+makes it much cheaper and faster to keep an AI application up to date.
+
+How this demo app works:
+1. Documents you upload are split into overlapping chunks of text.
+2. Each chunk is converted into a TF-IDF vector, a numeric representation
+   based on how important each word is within the chunk versus the whole
+   collection of documents.
+3. When you ask a question, the question is converted into the same kind
+   of vector, and compared against every chunk using cosine similarity.
+4. The most similar chunks are retrieved and shown as "sources".
+5. If a Gemini API key is provided, those chunks are sent to the Gemini
+   model along with your question, and the model writes a natural
+   language answer grounded in that context.
+6. If no API key is provided, the app simply shows you the retrieved
+   chunks directly. This is called an "extractive" answer.
+
+Limitations of this simple approach:
+TF-IDF retrieval matches on word overlap, not deep meaning, so it works
+best when your question shares vocabulary with the source document.
+Production RAG systems typically use neural embedding models (such as
+sentence-transformers or hosted embedding APIs) for retrieval instead,
+which can match on meaning even when the wording is different. This demo
+intentionally uses TF-IDF because it requires no extra downloads or paid
+API calls to run the retrieval step, which makes it a good starting point
+for learning how RAG works end to end.

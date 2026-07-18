@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple RAG</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <span class="brand-name">Simple RAG</span>
+      </div>
+      <div class="apikey-box">
+        <label for="apiKey">Gemini API key (optional)</label>
+        <input type="password" id="apiKey" placeholder="Paste key to enable AI-generated answers" autocomplete="off" />
+      </div>
+    </header>
+
+    <main class="layout">
+
+      <!-- LEFT: documents panel -->
+      <section class="panel docs-panel">
+        <h2>Documents</h2>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".txt,.md,.markdown,.csv,.pdf" multiple hidden />
+          <p><strong>Click to upload</strong> or drag & drop</p>
+          <p class="hint">.txt · .md · .pdf</p>
+        </div>
+
+        <ul class="doc-list" id="docList"></ul>
+
+        <button class="btn btn-ghost" id="clearAllBtn">Clear all documents</button>
+        <p class="status" id="uploadStatus"></p>
+      </section>
+
+      <!-- RIGHT: chat panel -->
+      <section class="panel chat-panel">
+        <h2>Ask a question</h2>
+
+        <div class="chat-log" id="chatLog">
+          <div class="empty-state" id="emptyState">
+            Upload a document on the left, then ask a question about it here.
+          </div>
+        </div>
+
+        <form class="query-form" id="queryForm">
+          <input
+            type="text"
+            id="questionInput"
+            placeholder="Ask something about your documents..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary" id="askBtn">Ask</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
